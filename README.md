@@ -1,5 +1,7 @@
 # Karakoram Snow Rally
 
+### [Play it in your browser](https://thedevharis.github.io/karakoram-snow-rally/)
+
 A snow rally game that runs in the browser, built with [Three.js](https://threejs.org) and AI. Race a truck-art 4x4 against three rivals over 3 km of snow and a frozen lake, and switch each of the 12 graphics techniques on or off while you drive.
 
 Made by **Muhammad Haris**: [thedevharis.com](https://thedevharis.com) · [LinkedIn](https://www.linkedin.com/in/thedevharis/) · [Instagram](https://www.instagram.com/thedevharis/) · [Fiverr](https://www.fiverr.com/thedevharis)
