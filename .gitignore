@@ -1,0 +1,12 @@
+node_modules
+dist
+tools/voice/model-cache
+*.bin
+
+# kept on my computer: finished videos, old versions and post captions
+reel/*.mp4
+reel/voice-urdu
+reel/script-v1.json
+reel/caption*.md
+reel/12-prompts.md
+reel/still-*.jpg

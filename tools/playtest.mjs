@@ -1,0 +1,15 @@
+// Plays the real game in Chrome with real key presses: a full race, then screenshots at laptop, 1920 and phone sizes.
+import { createServer } from 'vite'; import { chromium } from 'playwright-core';
+const OUT = process.env.OUT || '.', srv = await createServer({ server: { port: 3253, host: '127.0.0.1', hmr: false, watch: null }, logLevel: 'error' }); await srv.listen();
+const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu'] }), errs = [];
+const open = async (o) => { const p = await b.newPage(o); p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text().slice(0, 300))); await p.goto('http://127.0.0.1:3253/'); await p.waitForFunction(() => window.__game, null, { timeout: 60000 }); return p; };
+const race = async (p, sec, shotAt, name) => { // steer with keys like a person: look at the car's place on the road and correct
+  let held = {}; const key = async (k, d) => { if (!!held[k] !== d) { held[k] = d; await p.keyboard[d ? 'down' : 'up'](k); } }; const t0 = Date.now(); let shot = false, log = [], maxU = 0;
+  while (Date.now() - t0 < sec * 1000) { const s = await p.evaluate(() => { const g = window.__game, s = g.E.st, r = s.rivals.filter((r) => r.s > s.s - 3 && r.s - s.s < 24).sort((a, b) => a.s - b.s)[0]; return { u: s.u, uv: s.uv, v: s.v, s: s.s, pos: g.E.position(), r: r && r.u, ...g.info(), t: s.t }; });
+    if (s.mode === 'menu') { log.push({ finished: true, wall: (Date.now() - t0) / 1000, ...s }); break; } maxU = Math.max(maxU, Math.abs(s.u)); const want = s.r === undefined ? 0 : s.r > 0 ? -2.6 : 2.6, e = want - s.u - s.uv * 0.45; await key('ArrowUp', true); await key('ArrowRight', e > 0.5); await key('ArrowLeft', e < -0.5);
+    if (!shot && Date.now() - t0 > shotAt * 1000) { shot = true; await p.screenshot({ path: `${OUT}/${name}.jpg`, type: 'jpeg', quality: 85 }); log.push(s); } await p.waitForTimeout(40); }
+  return { log, maxU }; };
+const p = await open({ viewport: { width: 1440, height: 810 } }); await p.waitForTimeout(1500); await p.screenshot({ path: `${OUT}/g-menu.jpg`, type: 'jpeg' }); await p.click('#go');
+console.log('RACE', JSON.stringify(await race(p, +(process.env.SEC || 115), 9, 'g-race'), null, 0)); if (process.env.SEC) { console.log('at', await p.evaluate(() => ({ s: __game.E.st.s, v: __game.E.st.v, ...__game.info() })), 'errors', errs.length); process.exit(0); } await p.waitForTimeout(600); await p.screenshot({ path: `${OUT}/g-finish.jpg`, type: 'jpeg' });
+await p.setViewportSize({ width: 1920, height: 1080 }); await p.click('#go'); await p.keyboard.press('g'); await p.click('[data-all="0"]'); await race(p, 6, 5, 'g-1920-off'); await p.close();
+const m = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }); await m.tap('#go'); await race(m, 7, 6, 'g-phone'); console.log('errors', errs.length, errs.slice(0, 4)); await b.close(); await srv.close(); process.exit(0);

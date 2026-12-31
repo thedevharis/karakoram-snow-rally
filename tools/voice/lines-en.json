@@ -1,0 +1,20 @@
+[
+ {"id":"hook","text":"I built this game in a browser."},
+ {"id":"start","text":"But it started out looking like this."},
+ {"id":"same","text":"Same road, same car. I only changed twelve things."},
+ {"id":"fNoise","text":"One, procedural noise. Now no two patches of snow look the same."},
+ {"id":"fNormal","text":"Two, normal maps. The tyre tracks get real depth."},
+ {"id":"fRough","text":"Three, roughness maps. Packed ice starts to catch the light."},
+ {"id":"fAO","text":"Four, ambient occlusion. The car finally sits on the ground."},
+ {"id":"fSky","text":"Five, H D R sky light. One low sun now lights the whole valley."},
+ {"id":"fShadow","text":"Six, soft shadows. The trees shade the road."},
+ {"id":"fRefl","text":"Seven, planar reflections. The frozen lake shows the valley upside down."},
+ {"id":"fSSS","text":"Eight, subsurface scattering. Sunlight passes through the snow."},
+ {"id":"fPart","text":"Nine, particles. Powder hangs in the air behind the tyres."},
+ {"id":"fVol","text":"Ten, volumetric light. You can see the sunbeams."},
+ {"id":"fBlur","text":"Eleven, motion blur. That's speed you can feel."},
+ {"id":"fGrade","text":"And twelve, colour grading. Cool shadows, warm light."},
+ {"id":"before","text":"Before."},
+ {"id":"after","text":"And after."},
+ {"id":"cta","text":"Want all twelve prompts? Comment snow, and I'll send them to you."}
+]

@@ -1,0 +1,21 @@
+{ "handle": "@thedevharis",
+  "shots": [
+    { "voice": "hook", "sec": 2.4, "look": "full", "title": "I built this\nin a browser", "size": 150 },
+    { "voice": "start", "sec": 2.4, "look": "plain", "cut": true, "title": "It started\nlike this", "size": 150 },
+    { "voice": "same", "sec": 2.4, "look": "plain", "title": "Same road.\nSame car.\n12 changes.", "size": 118 },
+    { "voice": "fNoise", "sec": 2.5, "add": "fNoise", "title": "Procedural noise", "sub": "Every patch of snow is different" },
+    { "voice": "fNormal", "sec": 2.5, "add": "fNormal", "title": "Normal maps", "sub": "Tyre tracks get depth" },
+    { "voice": "fRough", "sec": 2.5, "add": "fRough", "title": "Roughness maps", "sub": "Packed ice catches the light" },
+    { "voice": "fAO", "sec": 2.5, "add": "fAO", "title": "Ambient occlusion", "sub": "The car sits on the ground" },
+    { "voice": "fSky", "sec": 2.8, "add": "fSky", "title": "HDR sky light", "sub": "The sun lights the whole scene" },
+    { "voice": "fShadow", "sec": 2.5, "at": 1510, "add": "fShadow", "title": "Soft shadows", "sub": "Trees shade the road" },
+    { "voice": "fRefl", "sec": 3.2, "at": 2392, "add": "fRefl", "title": "Planar reflections", "sub": "The lake shows the valley" },
+    { "voice": "fSSS", "sec": 2.5, "at": 2790, "add": "fSSS", "title": "Subsurface scattering", "sub": "Light passes through snow" },
+    { "voice": "fPart", "sec": 2.5, "add": "fPart", "title": "Snow particles", "sub": "Powder hangs in the air" },
+    { "voice": "fVol", "sec": 2.5, "at": 1240, "add": "fVol", "title": "Volumetric light", "sub": "Sunbeams and headlights" },
+    { "voice": "fBlur", "sec": 2.5, "add": "fBlur", "title": "Motion blur", "sub": "Speed you can feel" },
+    { "voice": "fGrade", "sec": 2.8, "add": "fGrade", "title": "Colour grading", "sub": "Cool shadows, warm light" },
+    { "voice": "before", "sec": 1.6, "look": "plain", "cut": true, "title": "Before", "size": 170 },
+    { "voice": "after", "sec": 2.2, "look": "full", "cut": true, "title": "After", "size": 170 },
+    { "voice": "cta", "sec": 3.4, "look": "full", "title": "Comment\n\"SNOW\"", "sub": "I'll send you all 12 prompts", "size": 170, "gold": true }
+  ] }

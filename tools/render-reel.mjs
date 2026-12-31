@@ -1,0 +1,13 @@
+// node tools/render-reel.mjs            -> writes reel/karakoram-rally-reel.mp4
+// node tools/render-reel.mjs 30 120 ... -> writes test stills for those frame numbers
+import { createServer } from 'vite'; import { chromium } from 'playwright-core'; import fs from 'node:fs'; import path from 'node:path';
+const args = process.argv.slice(2), outDir = process.env.OUT || 'reel', srv = await createServer({ server: { port: +(process.env.PORT || 3251), host: '127.0.0.1', hmr: false, watch: null }, logLevel: 'error' }); await srv.listen();
+const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu'] }); const p = await b.newPage();
+p.on('console', (m) => ['error', 'warning'].includes(m.type()) && console.log(m.type(), m.text().slice(0, 1800))); p.on('pageerror', (e) => { console.log('PAGE', e.message); process.exit(1); }); p.on('crash', () => console.log('CRASHED'));
+await p.goto('http://127.0.0.1:' + (process.env.PORT || 3251) + '/?reel'); await p.waitForFunction(() => document.title === 'reel-ready', null, { timeout: 120000 });
+console.log(await p.evaluate(() => { const g = document.createElement('canvas').getContext('webgl'); const e = g.getExtension('WEBGL_debug_renderer_info'); return g.getParameter(e.UNMASKED_RENDERER_WEBGL) + ' frames ' + reel.frames + ' sec ' + reel.total; }));
+const times = await p.evaluate(() => reel.shots.map((s) => [s.voice, +s.t0.toFixed(2), +s.t1.toFixed(2)])); if (!args.length) fs.writeFileSync('reel/times.json', JSON.stringify(times.map(([, a, b]) => (a + b) / 2)));
+console.log(times.map((t) => t.join(' ')).join(' | '));
+if (args.length) for (const a of args) { let n = a; if (a.includes('@')) { const [f, s] = a.split('@'); n = f; await p.evaluate(([f, s]) => { const T = f / 30, x = reel.shots.find((q) => T < q.t1); x.s = +s; }, [f, s]); } const t = Date.now(), u = await p.evaluate((i) => reel.still(i), +n); fs.writeFileSync(path.join(outDir, `still-${a}.jpg`), Buffer.from(u.split(',')[1], 'base64')); console.log(n, Date.now() - t, 'ms'); }
+else { await p.exposeFunction('prog', (i, n) => i % 150 === 0 && console.log(`${i}/${n}`)); const dl = p.waitForEvent('download', { timeout: 0 }); await p.evaluate(async () => { const buf = await reel.record(prog); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], { type: 'video/mp4' })); a.download = 'r.mp4'; a.click(); }); await (await dl).saveAs(path.join(outDir, 'karakoram-rally-reel.mp4')); console.log('done'); }
+await b.close(); await srv.close(); process.exit(0);

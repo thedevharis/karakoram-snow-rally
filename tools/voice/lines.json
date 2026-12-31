@@ -1,0 +1,20 @@
+[
+ {"id":"hook","ur":"Ye game maine browser mein banai hai.","ipa":"jeː ɡˈeːm mɛ̃neː bɾˈaːuzəɾ mẽ bənˈaːiː hɛː."},
+ {"id":"start","ur":"Lekin shuru mein ye aisi dikhti thi.","ipa":"lˈeːkɪn ʃʊɾˈuː mẽ jeː ˈɛːsiː dˈɪkʰtiː tʰiː."},
+ {"id":"same","ur":"Wohi road, wohi gaari. Bas baarah cheezein badlin.","ipa":"ʋəhˈiː ɾˈoːɖ, ʋəhˈiː ɡˈaːɽiː. bəs bˈaːɾəh ʧˈiːzẽ bˈədliː̃."},
+ {"id":"fNoise","ur":"Procedural noise. Ab barf har jagah alag dikhti hai.","ipa":"pɾosˈiːʤəɾəl nˈɔɪz. əb bˈəɾf həɾ ʤˈəɡəh əlˈəɡ dˈɪkʰtiː hɛː."},
+ {"id":"fNormal","ur":"Normal maps ne tyre ke nishanon ko gehrai di.","ipa":"nˈɔːɾməl mˈɛps neː ʈˈaːjəɾ keː nɪʃˈaːnõ koː ɡˈɛhɾaːiː dˈiː."},
+ {"id":"fRough","ur":"Roughness maps se jami hui barf roshni pakarne lagi.","ipa":"ɾˈəfnɛs mˈɛps seː ʤˈəmiː hʊˈiː bˈəɾf ɾˈoːʃniː pəkˈəɽneː ləɡˈiː."},
+ {"id":"fAO","ur":"Ambient occlusion ne gaari ko zameen se jor diya.","ipa":"ˈɛmbiənʈ əklˈuːʒən neː ɡˈaːɽiː koː zəmˈiːn seː ʤˈoːɽ dɪjˈaː."},
+ {"id":"fSky","ur":"Phir HDR sky. Poora manzar sooraj ki roshni mein aa gaya.","ipa":"pʰˈɪɾ eːʧ ɖiː ˈaːɾ skˈaːi. pˈuːɾaː mˈənzəɾ sˈuːɾəʤ kiː ɾˈoːʃniː mẽ ˈaː ɡəjˈaː."},
+ {"id":"fShadow","ur":"Soft shadows. Darakhton ke saaye road par aa gaye.","ipa":"sˈɔːfʈ ʃˈɛɖoːz. dəɾˈəxtõ keː sˈaːeː ɾˈoːɖ pəɾ ˈaː ɡəˈeː."},
+ {"id":"fRefl","ur":"Planar reflections. Jami hui jheel mein poori waadi ulti nazar aati hai.","ipa":"plˈeːnəɾ ɾɪflˈɛkʃəns. ʤˈəmiː hʊˈiː ʤʰˈiːl mẽ pˈuːɾiː ʋˈaːdiː ˈʊlʈiː nˈəzəɾ ˈaːtiː hɛː."},
+ {"id":"fSSS","ur":"Subsurface scattering. Roshni barf ke andar se guzarti hai.","ipa":"səbsˈəɾfɛs skˈɛʈəɾɪŋ. ɾˈoːʃniː bˈəɾf keː ˈəndəɾ seː ɡʊzˈəɾtiː hɛː."},
+ {"id":"fPart","ur":"Particles se tyre ke peeche barf ka ghubaar uthta hai.","ipa":"pˈaːɾʈɪkəls seː ʈˈaːjəɾ keː pˈiːʧʰeː bˈəɾf kaː ɣʊbˈaːɾ ˈʊʈʰtaː hɛː."},
+ {"id":"fVol","ur":"Volumetric light se sooraj ki kirnein hawa mein dikhti hain.","ipa":"ʋɔljuːmˈɛʈɾɪk lˈaːiʈ seː sˈuːɾəʤ kiː kˈɪɾnẽ həʋˈaː mẽ dˈɪkʰtiː hɛ̃."},
+ {"id":"fBlur","ur":"Motion blur se raftaar mehsoos hoti hai.","ipa":"mˈoːʃən blˈəɾ seː ɾəftˈaːɾ mɛhsˈuːs hˈoːtiː hɛː."},
+ {"id":"fGrade","ur":"Aur aakhir mein colour grading. Thande saaye, garm roshni.","ipa":"ɔːɾ ˈaːxɪɾ mẽ kˈələɾ ɡɾˈeːɖɪŋ. ʈʰˈəɳɖeː sˈaːeː, ɡˈəɾm ɾˈoːʃniː."},
+ {"id":"before","ur":"Ye tha pehle.","ipa":"jeː tʰˈaː pˈɛhleː."},
+ {"id":"after","ur":"Aur ye hai ab!","ipa":"ɔːɾ jˈeː hɛː ˈəb!"},
+ {"id":"cta","ur":"Baarah ke baarah prompts chahiyein? Comment mein snow likhein.","ipa":"bˈaːɾəh keː bˈaːɾəh pɾˈɔːmpʈs ʧˈaːhɪẽ? kˈəmɛnʈ mẽ snˈoː lˈɪkʰẽ."}
+]
